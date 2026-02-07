@@ -1,0 +1,10 @@
+.env
+data/app.db
+uploads/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.vscode/
+.idea/
+.DS_Store

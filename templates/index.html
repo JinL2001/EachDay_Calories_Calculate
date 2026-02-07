@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calorie Cam MVP</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Calorie Cam MVP</h1>
+    <p class="sub">上传食物照片 → 估算热量（中文）→ 自动记录 → 当天汇总（PoC）</p>
+
+    <div class="card">
+      <h2>上传一张食物照片</h2>
+      <div class="row">
+        <input id="imageInput" type="file" accept="image/*" />
+        <select id="mealTag">
+          <option value="">不填（默认）</option>
+          <option value="早餐">早餐</option>
+          <option value="午餐">午餐</option>
+          <option value="晚餐">晚餐</option>
+          <option value="加餐">加餐</option>
+        </select>
+        <button id="uploadBtn">上传并估算</button>
+      </div>
+      <div class="row">
+        <img id="preview" class="preview" alt="预览" />
+      </div>
+      <div id="uploadStatus" class="status"></div>
+      <pre id="uploadResult" class="result"></pre>
+    </div>
+
+    <div class="card">
+      <h2>当天汇总</h2>
+      <div class="row">
+        <input id="datePicker" type="date" />
+        <button id="refreshBtn">刷新汇总</button>
+      </div>
+      <div id="summaryStatus" class="status"></div>
+      <div class="summary">
+        <div class="kpi">
+          <div class="kpi-label">总热量（千卡）</div>
+          <div id="totalKcal" class="kpi-value">0</div>
+        </div>
+      </div>
+      <div id="entries" class="entries"></div>
+    </div>
+
+    <div class="footer">
+      <span>提示：估算会有误差，克数差 100g 也没关系。你要更准，需要参照物/配方/数据库。</span>
+    </div>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
